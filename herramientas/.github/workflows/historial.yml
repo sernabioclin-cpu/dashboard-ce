@@ -1,0 +1,47 @@
+name: Actualizar historial de Consulta Externa
+
+# Se ejecuta cada vez que se sube o modifica un .html al repositorio
+# (y también se puede lanzar a mano desde la pestaña Actions).
+on:
+  push:
+    paths:
+      - '**.html'
+      - 'herramientas/actualizar_ce.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: historial-ce
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio con su historial (para saber qué versión es la más reciente)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Consolidar las semanas
+        run: |
+          python3 -I herramientas/actualizar_ce.py . /tmp/salida
+          cp /tmp/salida/historial_ce.json historial_ce.json
+          echo "## Resultado de la actualización" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/salida/reporte.json >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar historial_ce.json si cambió
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add historial_ce.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios en los datos."
+          else
+            git commit -m "Actualiza historial_ce.json"
+            git push
+          fi
