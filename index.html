@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Productividad CE · HGR Reynosa · 23 al 30 de nov 2026</title>
+<title>Productividad CE · HGR Reynosa · 7 al 11 de dic 2026</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" crossorigin="anonymous"></script>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -99,118 +99,82 @@ body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--tex
 </style>
 </head>
 <body>
-<div class="header"><div class="header-strip">IMSS-Bienestar · CLUES: TSIMB001260 · Subdirección de Planeación y Calidad · Q.F.B. Protacio Serna Ramírez</div><div class="header-inner"><div class="header-accent"></div><div class="header-content"><div class="header-sup">Dashboard de productividad · Consulta externa por especialidad</div><div class="header-title">Hospital General Reynosa "Dr. José María Cantú Garza"</div><div class="header-sub" id="headerSub">Semana: 23 al 30 de nov 2026 · 5 días hábiles · Director General: Dr. Néstor Carlos García Prugue</div></div><div class="header-kpis"><div class="hkpi"><div class="hkpi-val" id="kTOTAL">362</div><div class="hkpi-label">Total consultas</div></div><div class="hkpi"><div class="hkpi-val" id="kCE">334</div><div class="hkpi-label">C. Externa</div></div><div class="hkpi"><div class="hkpi-val" id="kSB">25</div><div class="hkpi-label">Salud Bucal</div></div><div class="hkpi"><div class="hkpi-val" id="kSM">3</div><div class="hkpi-label">Salud Mental</div></div><div class="hkpi"><div class="hkpi-val" id="kDET">62</div><div class="hkpi-label">Detecciones</div></div></div></div></div>
-<div class="main"><div id="kpiCards" class="g4" style="margin-top:14px;"></div><div id="kpiCards2" class="g5" style="margin-bottom:10px;"></div><div class="sec">Volumen y distribución por especialidad</div><div class="g23" style="margin-bottom:10px;"><div class="card"><div class="card-title">Consultas totales por especialidad</div><div id="svcBars"></div></div><div class="card"><div class="card-title">Distribución porcentual</div><div style="position:relative;width:100%;height:300px;"><canvas id="donutChart"></canvas></div></div></div><div class="sec">Evolución diaria</div><div class="card" style="margin-bottom:10px;"><div class="card-title">Tendencia diaria — especialidades de mayor volumen</div><div class="leg" id="trendLeg"></div><div style="position:relative;width:100%;height:240px;"><canvas id="trendChart"></canvas></div></div><div class="g2" style="margin-bottom:10px;"><div class="card"><div class="card-title">Composición diaria por especialidad (apiladas)</div><div style="position:relative;width:100%;height:240px;"><canvas id="stackedChart"></canvas></div></div><div class="card"><div class="card-title">Resumen diario</div><table class="tbl"><thead><tr><th>Día</th><th class="r" style="color:var(--azul)">C.Ext</th><th class="r" style="color:var(--gold)">S.Buc</th><th class="r" style="color:var(--guinda)">S.Men</th><th class="r">Total</th><th class="r" style="color:var(--gris)">Detect.</th></tr></thead><tbody id="dayTbody"></tbody></table></div></div><div class="sec">Mapa de calor — consultas por especialidad y día</div><div class="card" style="padding:13px 9px;margin-bottom:10px;overflow-x:auto;"><table class="hm-tbl" id="heatTable"></table></div><div class="sec">Tabla completa por especialidad</div><div class="card" style="padding:0;overflow:hidden;margin-bottom:10px;"><table class="tbl"><thead><tr><th>Especialidad</th><th class="r">C. Externa</th><th class="r">S. Bucal</th><th class="r">S. Mental</th><th class="r">Total</th><th class="r">% total</th><th class="r">Máx día</th><th class="r">Detecciones</th></tr></thead><tbody id="svcTbody"></tbody><tfoot><tr><td>TOTAL</td><td class="r" id="ftCE">334</td><td class="r" id="ftSB">25</td><td class="r" id="ftSM">3</td><td class="r" id="ftTOT">362</td><td class="r">100%</td><td class="r">—</td><td class="r" id="ftDET">62</td></tr></tfoot></table></div><div class="sec">Desempeño por profesional</div><div style="display:grid;grid-template-columns:340px 1fr;gap:10px;margin-bottom:10px;"><div class="card"><div class="card-title">Ranking — consulta externa (semana)</div><div id="profRankingBars"></div></div><div class="card" style="padding:0;overflow:hidden;"><table class="tbl"><thead><tr><th>Profesional</th><th>Tipo</th><th class="r">Días</th><th class="r" style="color:var(--azul)">C. Ext.</th><th class="r" style="color:var(--gold)">S.Buc</th><th class="r" style="color:var(--guinda)">S.Men</th><th class="r">Total</th><th class="r">Prom/día</th><th class="r" style="color:var(--gris)">Det.</th></tr></thead><tbody id="profTbody"></tbody></table></div></div><div class="sec">Hallazgos clave</div><div class="ins-grid" id="hallazgosGrid" style="margin-bottom:10px;"></div></div>
-<div class="footer">Semana: 23 al 30 de nov 2026 · Publicado: 2/12/2026 · Hospital General Reynosa · IMSS-Bienestar · CLUES: TSIMB001260</div>
+<div class="header"><div class="header-strip">IMSS-Bienestar · CLUES: TSIMB001260 · Subdirección de Planeación y Calidad · Q.F.B. Protacio Serna Ramírez</div><div class="header-inner"><div class="header-accent"></div><div class="header-content"><div class="header-sup">Dashboard de productividad · Consulta externa por especialidad</div><div class="header-title">Hospital General Reynosa "Dr. José María Cantú Garza"</div><div class="header-sub" id="headerSub">Semana: 7 al 11 de dic 2026 · 5 días hábiles · Director General: Dr. Néstor Carlos García Prugue</div></div><div class="header-kpis"><div class="hkpi"><div class="hkpi-val" id="kTOTAL">386</div><div class="hkpi-label">Total consultas</div></div><div class="hkpi"><div class="hkpi-val" id="kCE">357</div><div class="hkpi-label">C. Externa</div></div><div class="hkpi"><div class="hkpi-val" id="kSB">29</div><div class="hkpi-label">Salud Bucal</div></div><div class="hkpi"><div class="hkpi-val" id="kSM">0</div><div class="hkpi-label">Salud Mental</div></div><div class="hkpi"><div class="hkpi-val" id="kDET">48</div><div class="hkpi-label">Detecciones</div></div></div></div></div>
+<div class="main"><div id="kpiCards" class="g4" style="margin-top:14px;"></div><div id="kpiCards2" class="g5" style="margin-bottom:10px;"></div><div class="sec">Volumen y distribución por especialidad</div><div class="g23" style="margin-bottom:10px;"><div class="card"><div class="card-title">Consultas totales por especialidad</div><div id="svcBars"></div></div><div class="card"><div class="card-title">Distribución porcentual</div><div style="position:relative;width:100%;height:300px;"><canvas id="donutChart"></canvas></div></div></div><div class="sec">Evolución diaria</div><div class="card" style="margin-bottom:10px;"><div class="card-title">Tendencia diaria — especialidades de mayor volumen</div><div class="leg" id="trendLeg"></div><div style="position:relative;width:100%;height:240px;"><canvas id="trendChart"></canvas></div></div><div class="g2" style="margin-bottom:10px;"><div class="card"><div class="card-title">Composición diaria por especialidad (apiladas)</div><div style="position:relative;width:100%;height:240px;"><canvas id="stackedChart"></canvas></div></div><div class="card"><div class="card-title">Resumen diario</div><table class="tbl"><thead><tr><th>Día</th><th class="r" style="color:var(--azul)">C.Ext</th><th class="r" style="color:var(--gold)">S.Buc</th><th class="r" style="color:var(--guinda)">S.Men</th><th class="r">Total</th><th class="r" style="color:var(--gris)">Detect.</th></tr></thead><tbody id="dayTbody"></tbody></table></div></div><div class="sec">Mapa de calor — consultas por especialidad y día</div><div class="card" style="padding:13px 9px;margin-bottom:10px;overflow-x:auto;"><table class="hm-tbl" id="heatTable"></table></div><div class="sec">Tabla completa por especialidad</div><div class="card" style="padding:0;overflow:hidden;margin-bottom:10px;"><table class="tbl"><thead><tr><th>Especialidad</th><th class="r">C. Externa</th><th class="r">S. Bucal</th><th class="r">S. Mental</th><th class="r">Total</th><th class="r">% total</th><th class="r">Máx día</th><th class="r">Detecciones</th></tr></thead><tbody id="svcTbody"></tbody><tfoot><tr><td>TOTAL</td><td class="r" id="ftCE">357</td><td class="r" id="ftSB">29</td><td class="r" id="ftSM">0</td><td class="r" id="ftTOT">386</td><td class="r">100%</td><td class="r">—</td><td class="r" id="ftDET">48</td></tr></tfoot></table></div><div class="sec">Desempeño por profesional</div><div style="display:grid;grid-template-columns:340px 1fr;gap:10px;margin-bottom:10px;"><div class="card"><div class="card-title">Ranking — consulta externa (semana)</div><div id="profRankingBars"></div></div><div class="card" style="padding:0;overflow:hidden;"><table class="tbl"><thead><tr><th>Profesional</th><th>Tipo</th><th class="r">Días</th><th class="r" style="color:var(--azul)">C. Ext.</th><th class="r" style="color:var(--gold)">S.Buc</th><th class="r" style="color:var(--guinda)">S.Men</th><th class="r">Total</th><th class="r">Prom/día</th><th class="r" style="color:var(--gris)">Det.</th></tr></thead><tbody id="profTbody"></tbody></table></div></div><div class="sec">Hallazgos clave</div><div class="ins-grid" id="hallazgosGrid" style="margin-bottom:10px;"></div></div>
+<div class="footer">Semana: 7 al 11 de dic 2026 · Publicado: 15/12/2026 · Hospital General Reynosa · IMSS-Bienestar · CLUES: TSIMB001260</div>
 <script>
 var PALETTE=["#1a4a8a","#7a1a4a","#0d6e6e","#1a7a3a","#8a5a1a","#5a3a8a","#2a6e3a","#8a3a1a","#1a5a7a","#4a7a3a","#3a6a8a","#6a4a1a","#6e1a1a","#5a1a5a","#1a3a6a","#6e6e1a","#3a1a6e","#1a6e4a"];
 var DATA={
-  "semana": "23 al 30 de nov 2026",
+  "semana": "7 al 11 de dic 2026",
   "dias": [
-    "Lun 23",
-    "Mar 24",
-    "Mié 25",
-    "Vie 27",
-    "Lun 30"
+    "Lun 7",
+    "Mar 8",
+    "Mié 9",
+    "Jue 10",
+    "Vie 11"
   ],
   "totales": {
-    "CE": 334,
-    "SB": 25,
-    "SM": 3,
-    "DET": 62,
-    "TOTAL": 362
+    "CE": 357,
+    "SB": 29,
+    "SM": 0,
+    "DET": 48,
+    "TOTAL": 386
   },
   "por_dia": [
     {
-      "fecha": "Lun 23",
-      "CE": 119,
+      "fecha": "Lun 7",
+      "CE": 79,
       "SB": 6,
       "SM": 0,
-      "DET": 14,
-      "TOTAL": 125
+      "DET": 11,
+      "TOTAL": 85
     },
     {
-      "fecha": "Mar 24",
-      "CE": 63,
-      "SB": 4,
-      "SM": 3,
+      "fecha": "Mar 8",
+      "CE": 93,
+      "SB": 10,
+      "SM": 0,
       "DET": 13,
-      "TOTAL": 70
+      "TOTAL": 103
     },
     {
-      "fecha": "Mié 25",
-      "CE": 20,
-      "SB": 2,
+      "fecha": "Mié 9",
+      "CE": 75,
+      "SB": 10,
+      "SM": 0,
+      "DET": 7,
+      "TOTAL": 85
+    },
+    {
+      "fecha": "Jue 10",
+      "CE": 70,
+      "SB": 3,
+      "SM": 0,
+      "DET": 6,
+      "TOTAL": 73
+    },
+    {
+      "fecha": "Vie 11",
+      "CE": 40,
+      "SB": 0,
       "SM": 0,
       "DET": 11,
-      "TOTAL": 22
-    },
-    {
-      "fecha": "Vie 27",
-      "CE": 87,
-      "SB": 9,
-      "SM": 0,
-      "DET": 12,
-      "TOTAL": 96
-    },
-    {
-      "fecha": "Lun 30",
-      "CE": 45,
-      "SB": 4,
-      "SM": 0,
-      "DET": 12,
-      "TOTAL": 49
+      "TOTAL": 40
     }
   ],
   "especialidades": [
     {
-      "nombre": "MEDICINA GENERAL",
-      "CE": 70,
-      "SB": 0,
-      "SM": 0,
-      "DET": 0,
-      "d_CE": [
-        25,
-        21,
-        0,
-        14,
-        10
-      ],
-      "d_SB": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "d_SM": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "d_DET": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "TOTAL": 70
-    },
-    {
       "nombre": "MEDICINA INTERNA",
-      "CE": 68,
+      "CE": 77,
       "SB": 0,
       "SM": 0,
-      "DET": 60,
+      "DET": 48,
       "d_CE": [
+        16,
         18,
-        12,
-        6,
-        15,
-        17
+        11,
+        16,
+        16
       ],
       "d_SB": [
         0,
@@ -227,26 +191,26 @@ var DATA={
         0
       ],
       "d_DET": [
-        14,
-        13,
         11,
-        10,
-        12
+        13,
+        7,
+        6,
+        11
       ],
-      "TOTAL": 68
+      "TOTAL": 77
     },
     {
-      "nombre": "PEDIATRÍA",
-      "CE": 39,
+      "nombre": "MEDICINA GENERAL",
+      "CE": 66,
       "SB": 0,
       "SM": 0,
       "DET": 0,
       "d_CE": [
-        9,
-        6,
-        6,
-        11,
-        7
+        24,
+        21,
+        18,
+        1,
+        2
       ],
       "d_SB": [
         0,
@@ -269,20 +233,20 @@ var DATA={
         0,
         0
       ],
-      "TOTAL": 39
+      "TOTAL": 66
     },
     {
       "nombre": "CIRUGÍA GENERAL",
-      "CE": 38,
+      "CE": 44,
       "SB": 0,
       "SM": 0,
       "DET": 0,
       "d_CE": [
-        21,
-        10,
-        0,
-        0,
-        7
+        7,
+        17,
+        8,
+        12,
+        0
       ],
       "d_SB": [
         0,
@@ -305,19 +269,55 @@ var DATA={
         0,
         0
       ],
-      "TOTAL": 38
+      "TOTAL": 44
     },
     {
-      "nombre": "GINECOLOGÍA",
-      "CE": 33,
+      "nombre": "PEDIATRÍA",
+      "CE": 32,
       "SB": 0,
       "SM": 0,
       "DET": 0,
       "d_CE": [
+        6,
         9,
         5,
+        6,
+        6
+      ],
+      "d_SB": [
         0,
-        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_SM": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_DET": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "TOTAL": 32
+    },
+    {
+      "nombre": "OPTOMETRISTA",
+      "CE": 32,
+      "SB": 0,
+      "SM": 0,
+      "DET": 0,
+      "d_CE": [
+        18,
+        3,
+        3,
+        5,
         3
       ],
       "d_SB": [
@@ -341,20 +341,20 @@ var DATA={
         0,
         0
       ],
-      "TOTAL": 33
+      "TOTAL": 32
     },
     {
       "nombre": "EPIDEMIOLOGÍA",
-      "CE": 33,
+      "CE": 31,
       "SB": 0,
       "SM": 0,
-      "DET": 2,
+      "DET": 0,
       "d_CE": [
-        20,
         0,
-        0,
-        13,
-        0
+        14,
+        1,
+        12,
+        4
       ],
       "d_SB": [
         0,
@@ -374,15 +374,15 @@ var DATA={
         0,
         0,
         0,
-        2,
+        0,
         0
       ],
-      "TOTAL": 33
+      "TOTAL": 31
     },
     {
       "nombre": "ODONTOLOGÍA",
       "CE": 0,
-      "SB": 23,
+      "SB": 22,
       "SM": 0,
       "DET": 0,
       "d_CE": [
@@ -394,10 +394,10 @@ var DATA={
       ],
       "d_SB": [
         6,
-        4,
-        0,
-        9,
-        4
+        10,
+        3,
+        3,
+        0
       ],
       "d_SM": [
         0,
@@ -413,19 +413,55 @@ var DATA={
         0,
         0
       ],
-      "TOTAL": 23
+      "TOTAL": 22
     },
     {
-      "nombre": "OPTOMETRISTA",
-      "CE": 18,
+      "nombre": "GINECOLOGÍA",
+      "CE": 20,
       "SB": 0,
       "SM": 0,
       "DET": 0,
       "d_CE": [
-        6,
+        1,
+        3,
+        4,
+        7,
+        5
+      ],
+      "d_SB": [
         0,
         0,
-        12,
+        0,
+        0,
+        0
+      ],
+      "d_SM": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_DET": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "TOTAL": 20
+    },
+    {
+      "nombre": "UROLOGÍA",
+      "CE": 14,
+      "SB": 0,
+      "SM": 0,
+      "DET": 0,
+      "d_CE": [
+        0,
+        0,
+        11,
+        3,
         0
       ],
       "d_SB": [
@@ -449,118 +485,190 @@ var DATA={
         0,
         0
       ],
-      "TOTAL": 18
+      "TOTAL": 14
+    },
+    {
+      "nombre": "DISPLACIAS",
+      "CE": 11,
+      "SB": 0,
+      "SM": 0,
+      "DET": 0,
+      "d_CE": [
+        0,
+        3,
+        4,
+        4,
+        0
+      ],
+      "d_SB": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_SM": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_DET": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "TOTAL": 11
+    },
+    {
+      "nombre": "REUMATOLOGÃA",
+      "CE": 9,
+      "SB": 0,
+      "SM": 0,
+      "DET": 0,
+      "d_CE": [
+        0,
+        0,
+        9,
+        0,
+        0
+      ],
+      "d_SB": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_SM": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_DET": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "TOTAL": 9
+    },
+    {
+      "nombre": "MAXILOFACIAL",
+      "CE": 0,
+      "SB": 7,
+      "SM": 0,
+      "DET": 0,
+      "d_CE": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_SB": [
+        0,
+        0,
+        7,
+        0,
+        0
+      ],
+      "d_SM": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_DET": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "TOTAL": 7
+    },
+    {
+      "nombre": "OFTALMOLOGÍA",
+      "CE": 6,
+      "SB": 0,
+      "SM": 0,
+      "DET": 0,
+      "d_CE": [
+        3,
+        2,
+        0,
+        0,
+        1
+      ],
+      "d_SB": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_SM": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_DET": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "TOTAL": 6
+    },
+    {
+      "nombre": "DERMATOLOGÍA",
+      "CE": 5,
+      "SB": 0,
+      "SM": 0,
+      "DET": 0,
+      "d_CE": [
+        4,
+        0,
+        1,
+        0,
+        0
+      ],
+      "d_SB": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_SM": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_DET": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "TOTAL": 5
     },
     {
       "nombre": "ANESTESIOLOGÍA",
-      "CE": 15,
-      "SB": 0,
-      "SM": 0,
-      "DET": 0,
-      "d_CE": [
-        11,
-        4,
-        0,
-        0,
-        0
-      ],
-      "d_SB": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "d_SM": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "d_DET": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "TOTAL": 15
-    },
-    {
-      "nombre": "REUMATOLOGÍA",
-      "CE": 8,
-      "SB": 0,
-      "SM": 0,
-      "DET": 0,
-      "d_CE": [
-        0,
-        0,
-        8,
-        0,
-        0
-      ],
-      "d_SB": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "d_SM": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "d_DET": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "TOTAL": 8
-    },
-    {
-      "nombre": "GINECOLOGÍA INTENSIVISTA",
-      "CE": 4,
-      "SB": 0,
-      "SM": 0,
-      "DET": 0,
-      "d_CE": [
-        0,
-        2,
-        0,
-        2,
-        0
-      ],
-      "d_SB": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "d_SM": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "d_DET": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "TOTAL": 4
-    },
-    {
-      "nombre": "TRAUMATOLOGÍA",
       "CE": 4,
       "SB": 0,
       "SM": 0,
@@ -594,42 +702,6 @@ var DATA={
         0
       ],
       "TOTAL": 4
-    },
-    {
-      "nombre": "PSICOLOGÍA",
-      "CE": 0,
-      "SB": 0,
-      "SM": 3,
-      "DET": 0,
-      "d_CE": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "d_SB": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "d_SM": [
-        0,
-        3,
-        0,
-        0,
-        0
-      ],
-      "d_DET": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "TOTAL": 3
     },
     {
       "nombre": "NEUROCIRUGÍA",
@@ -668,9 +740,9 @@ var DATA={
       "TOTAL": 3
     },
     {
-      "nombre": "MÁXILO FACIAL",
-      "CE": 0,
-      "SB": 2,
+      "nombre": "NUTRICIÓN",
+      "CE": 2,
+      "SB": 0,
       "SM": 0,
       "DET": 0,
       "d_CE": [
@@ -678,12 +750,12 @@ var DATA={
         0,
         0,
         0,
-        0
+        2
       ],
       "d_SB": [
         0,
         0,
-        2,
+        0,
         0,
         0
       ],
@@ -704,7 +776,7 @@ var DATA={
       "TOTAL": 2
     },
     {
-      "nombre": "NUTRICIÓN",
+      "nombre": "CIRUGÍA CARDIOTORÁCICA",
       "CE": 1,
       "SB": 0,
       "SM": 0,
@@ -742,28 +814,8 @@ var DATA={
   ],
   "profesionales": [
     {
-      "nombre": "LIZETH GREGORIA MIRELES MARROQUIN",
-      "tipo": "MEDICINA GENERAL",
-      "dias": 4,
-      "CE": 54,
-      "SB": 0,
-      "SM": 0,
-      "DET": 0,
-      "TOTAL": 54
-    },
-    {
-      "nombre": "ALBERTO ONOFRE SANCHEZ MEZA",
+      "nombre": "CHRISTIAN AMEZCUA GARCIA",
       "tipo": "MEDICINA INTERNA",
-      "dias": 5,
-      "CE": 46,
-      "SB": 0,
-      "SM": 0,
-      "DET": 60,
-      "TOTAL": 46
-    },
-    {
-      "nombre": "CLAUDIA SUAREZ ZARATE",
-      "tipo": "PEDIATRÍA",
       "dias": 5,
       "CE": 39,
       "SB": 0,
@@ -772,49 +824,69 @@ var DATA={
       "TOTAL": 39
     },
     {
-      "nombre": "JOSEFA LOPEZ VIVEROS",
-      "tipo": "EPIDEMIOLOGÍA",
-      "dias": 2,
+      "nombre": "ALBERTO ONOFRE SANCHEZ MEZA",
+      "tipo": "MEDICINA INTERNA",
+      "dias": 5,
+      "CE": 37,
+      "SB": 0,
+      "SM": 0,
+      "DET": 48,
+      "TOTAL": 37
+    },
+    {
+      "nombre": "JOSE ROBERTO SEQUERA MORENO",
+      "tipo": "MEDICINA GENERAL",
+      "dias": 4,
       "CE": 33,
       "SB": 0,
       "SM": 0,
-      "DET": 2,
+      "DET": 0,
       "TOTAL": 33
     },
     {
-      "nombre": "CHRISTIAN AMEZCUA GARCIA",
-      "tipo": "MEDICINA INTERNA",
-      "dias": 4,
-      "CE": 22,
+      "nombre": "LIZETH GREGORIA MIRELES MARROQUIN",
+      "tipo": "MEDICINA GENERAL",
+      "dias": 5,
+      "CE": 33,
       "SB": 0,
       "SM": 0,
       "DET": 0,
-      "TOTAL": 22
+      "TOTAL": 33
     },
     {
-      "nombre": "SALVADOR VICENTE GARCIA CALDERA",
-      "tipo": "CIRUGÍA GENERAL",
-      "dias": 1,
-      "CE": 21,
+      "nombre": "CLAUDIA SUAREZ ZARATE",
+      "tipo": "PEDIATRÍA",
+      "dias": 5,
+      "CE": 32,
       "SB": 0,
       "SM": 0,
       "DET": 0,
-      "TOTAL": 21
+      "TOTAL": 32
     },
     {
       "nombre": "LARIZA LIZBETH REYNA RAMIREZ",
       "tipo": "OPTOMETRISTA",
-      "dias": 2,
-      "CE": 18,
+      "dias": 5,
+      "CE": 32,
       "SB": 0,
       "SM": 0,
       "DET": 0,
-      "TOTAL": 18
+      "TOTAL": 32
     },
     {
-      "nombre": "ERNESTO CANTU CANTU",
-      "tipo": "GINECOLOGÍA",
-      "dias": 3,
+      "nombre": "JOSEFA LOPEZ VIVEROS",
+      "tipo": "EPIDEMIOLOGÍA",
+      "dias": 4,
+      "CE": 31,
+      "SB": 0,
+      "SM": 0,
+      "DET": 0,
+      "TOTAL": 31
+    },
+    {
+      "nombre": "JOSE LUIS HERNANDEZ ESTRADA",
+      "tipo": "CIRUGÍA GENERAL",
+      "dias": 1,
       "CE": 17,
       "SB": 0,
       "SM": 0,
@@ -822,39 +894,49 @@ var DATA={
       "TOTAL": 17
     },
     {
-      "nombre": "JOSE ROBERTO SEQUERA MORENO",
-      "tipo": "MEDICINA GENERAL",
+      "nombre": "IVAN MANUEL AGUIÑAGA GUERRERO",
+      "tipo": "UROLOGÍA",
       "dias": 2,
-      "CE": 16,
+      "CE": 14,
       "SB": 0,
       "SM": 0,
       "DET": 0,
-      "TOTAL": 16
+      "TOTAL": 14
     },
     {
-      "nombre": "JOSE RAMIRO RUIZ MATA",
-      "tipo": "ANESTESIOLOGÍA",
+      "nombre": "JOSE ALFREDO ALTAMIRANO BENITEZ",
+      "tipo": "CIRUGÍA GENERAL",
       "dias": 2,
-      "CE": 15,
+      "CE": 13,
       "SB": 0,
       "SM": 0,
       "DET": 0,
-      "TOTAL": 15
+      "TOTAL": 13
     },
     {
-      "nombre": "GUADALUPE VILLARREAL CANTU",
-      "tipo": "ODONTOLOGÍA",
-      "dias": 3,
-      "CE": 0,
-      "SB": 12,
+      "nombre": "SALVADOR VICENTE GARCIA CALDERA",
+      "tipo": "CIRUGÍA GENERAL",
+      "dias": 1,
+      "CE": 12,
+      "SB": 0,
       "SM": 0,
       "DET": 0,
       "TOTAL": 12
     },
     {
-      "nombre": "JOSE LUIS HERNANDEZ ESTRADA",
-      "tipo": "CIRUGÍA GENERAL",
-      "dias": 1,
+      "nombre": "JUAN LUIS ALEMAN DE LA FUENTE",
+      "tipo": "DISPLACIAS",
+      "dias": 3,
+      "CE": 11,
+      "SB": 0,
+      "SM": 0,
+      "DET": 0,
+      "TOTAL": 11
+    },
+    {
+      "nombre": "MARIBEL LARA CHAVARRIA",
+      "tipo": "GINECOLOGÍA",
+      "dias": 4,
       "CE": 10,
       "SB": 0,
       "SM": 0,
@@ -862,19 +944,29 @@ var DATA={
       "TOTAL": 10
     },
     {
+      "nombre": "KARLA CAROLINA RODRIGUEZ CANTU",
+      "tipo": "ODONTOLOGÍA",
+      "dias": 2,
+      "CE": 0,
+      "SB": 10,
+      "SM": 0,
+      "DET": 0,
+      "TOTAL": 10
+    },
+    {
       "nombre": "ADRIAN ELIUD ARJONA GARCIA",
-      "tipo": "REUMATOLOGÍA",
+      "tipo": "REUMATOLOGÃA",
       "dias": 1,
-      "CE": 8,
+      "CE": 9,
       "SB": 0,
       "SM": 0,
       "DET": 0,
-      "TOTAL": 8
+      "TOTAL": 9
     },
     {
-      "nombre": "JORGE GONZALEZ MENABRITO",
-      "tipo": "ODONTOLOGÍA",
-      "dias": 4,
+      "nombre": "CARLOS ALBERTO ACOSTA PEÑA",
+      "tipo": "MAXILOFACIAL",
+      "dias": 1,
       "CE": 0,
       "SB": 7,
       "SM": 0,
@@ -882,29 +974,9 @@ var DATA={
       "TOTAL": 7
     },
     {
-      "nombre": "MARIBEL LARA CHAVARRIA",
-      "tipo": "GINECOLOGÍA",
+      "nombre": "CARLOS GUEVARA REYES",
+      "tipo": "OFTALMOLOGÍA",
       "dias": 3,
-      "CE": 7,
-      "SB": 0,
-      "SM": 0,
-      "DET": 0,
-      "TOTAL": 7
-    },
-    {
-      "nombre": "JOSE ALFREDO ALTAMIRANO BENITEZ",
-      "tipo": "CIRUGÍA GENERAL",
-      "dias": 1,
-      "CE": 7,
-      "SB": 0,
-      "SM": 0,
-      "DET": 0,
-      "TOTAL": 7
-    },
-    {
-      "nombre": "JORGE LUIS LEON GONZALEZ",
-      "tipo": "GINECOLOGÍA",
-      "dias": 2,
       "CE": 6,
       "SB": 0,
       "SM": 0,
@@ -912,44 +984,54 @@ var DATA={
       "TOTAL": 6
     },
     {
-      "nombre": "BERENICE HERRERA PECINA",
-      "tipo": "GINECOLOGÍA INTENSIVISTA",
-      "dias": 2,
-      "CE": 4,
-      "SB": 0,
-      "SM": 0,
-      "DET": 0,
-      "TOTAL": 4
-    },
-    {
       "nombre": "JESUS ENRIQUE MENDOZA GARZA",
       "tipo": "ODONTOLOGÍA",
       "dias": 3,
       "CE": 0,
-      "SB": 4,
+      "SB": 6,
       "SM": 0,
       "DET": 0,
-      "TOTAL": 4
+      "TOTAL": 6
     },
     {
-      "nombre": "FELIPE CABRERA OLVERA",
-      "tipo": "TRAUMATOLOGÍA",
+      "nombre": "JORGE GONZALEZ MENABRITO",
+      "tipo": "ODONTOLOGÍA",
+      "dias": 3,
+      "CE": 0,
+      "SB": 6,
+      "SM": 0,
+      "DET": 0,
+      "TOTAL": 6
+    },
+    {
+      "nombre": "PEDRO SEGUNDO MARTINEZ AMADOR",
+      "tipo": "DERMATOLOGÍA",
+      "dias": 2,
+      "CE": 5,
+      "SB": 0,
+      "SM": 0,
+      "DET": 0,
+      "TOTAL": 5
+    },
+    {
+      "nombre": "JORGE LUIS LEON GONZALEZ",
+      "tipo": "GINECOLOGÍA",
+      "dias": 1,
+      "CE": 5,
+      "SB": 0,
+      "SM": 0,
+      "DET": 0,
+      "TOTAL": 5
+    },
+    {
+      "nombre": "JOSE RAMIRO RUIZ MATA",
+      "tipo": "ANESTESIOLOGÍA",
       "dias": 1,
       "CE": 4,
       "SB": 0,
       "SM": 0,
       "DET": 0,
       "TOTAL": 4
-    },
-    {
-      "nombre": "LAURA CARMONA CASTILLO",
-      "tipo": "PSICOLOGÍA",
-      "dias": 1,
-      "CE": 0,
-      "SB": 0,
-      "SM": 3,
-      "DET": 0,
-      "TOTAL": 3
     },
     {
       "nombre": "ROBERTO DIAZ ESTRADA",
@@ -962,7 +1044,7 @@ var DATA={
       "TOTAL": 3
     },
     {
-      "nombre": "EDGAR DELFINO BAUTISTA RAMIREZ",
+      "nombre": "JESUS GUTIERREZ SERMEÑO",
       "tipo": "GINECOLOGÍA",
       "dias": 1,
       "CE": 3,
@@ -972,11 +1054,21 @@ var DATA={
       "TOTAL": 3
     },
     {
-      "nombre": "CARLOS ALBERTO ACOSTA PEÑA",
-      "tipo": "MÁXILO FACIAL",
+      "nombre": "ROBERTO OLVERA OBELE",
+      "tipo": "CIRUGÍA GENERAL",
       "dias": 1,
-      "CE": 0,
-      "SB": 2,
+      "CE": 2,
+      "SB": 0,
+      "SM": 0,
+      "DET": 0,
+      "TOTAL": 2
+    },
+    {
+      "nombre": "LEONEL CALDERON HERNANDEZ",
+      "tipo": "GINECOLOGÍA",
+      "dias": 1,
+      "CE": 2,
+      "SB": 0,
       "SM": 0,
       "DET": 0,
       "TOTAL": 2
@@ -984,6 +1076,26 @@ var DATA={
     {
       "nombre": "SYLVIA ARACELY CARRANZA PEÑA",
       "tipo": "NUTRICIÓN",
+      "dias": 1,
+      "CE": 2,
+      "SB": 0,
+      "SM": 0,
+      "DET": 0,
+      "TOTAL": 2
+    },
+    {
+      "nombre": "GUDBERTO GARCIA BORREGO",
+      "tipo": "MEDICINA INTERNA",
+      "dias": 1,
+      "CE": 1,
+      "SB": 0,
+      "SM": 0,
+      "DET": 0,
+      "TOTAL": 1
+    },
+    {
+      "nombre": "JORGE LUIS NAVARRO ALCOBA",
+      "tipo": "CIRUGÍA CARDIOTORÁCICA",
       "dias": 1,
       "CE": 1,
       "SB": 0,
